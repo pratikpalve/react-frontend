@@ -1,0 +1,226 @@
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #f8f9fa;
+  padding: 20px;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  background: #f1f5f9;
+}
+
+/* Add Baby button */
+.button-wrapper {
+  margin-bottom: 30px;
+}
+.add-baby-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #18b482;
+  color: #fff;
+  border: none;
+  padding: 16px 28px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.add-baby-btn:hover {
+  background: #14a371;
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Patients grid */
+.patient-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Single patient card */
+/* .patient-card {
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  color: #333;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: 'Arial', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+} */
+
+
+.patient-card {
+  position: relative; /* necessary for absolute/floating children */
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  font-size: 14px;
+  width: 220px;
+  flex: 0 0 auto;
+}
+
+.patient-card .edit-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  cursor: pointer;
+  color: #007bff;
+  font-size: 18px;
+  z-index: 10; /* ensures it’s clickable above other elements */
+}
+
+
+/* Different soft pastel backgrounds */
+.patient-card:nth-child(1) { background: #FFEBEE; }  /* soft red */
+.patient-card:nth-child(2) { background: #e3ffe5; }  /* soft green */
+.patient-card:nth-child(3) { background: #E3F2FD; }  /* soft blue */
+.patient-card:nth-child(4) { background: #ffe9fc; }  /* soft orange */
+.patient-card:nth-child(5) { background: #F3E5F5; }  /* soft purple */
+.patient-card:nth-child(6) { background: #FFFDE7; }  /* soft yellow */
+.patient-card:nth-child(7) { background: #E0F7FA; }  /* soft teal */
+.patient-card:nth-child(8) { background: #F1F8E9; }  /* soft lime */
+.patient-card:nth-child(9) { background: #FBE9E7; }  /* soft coral */
+
+/* Hover effect */
+.patient-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+}
+
+/* Patient name title */
+.patient-card h4 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #18b482;
+}
+
+/* Patient details */
+.patient-card p {
+  margin: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.patient-card p svg {
+  color: #18b482;
+  font-size: 16px;
+}
+
+/* Optional subtle gradient overlay on hover */
+.patient-card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(0,0,0,0.03));
+}
+.patient-card:hover::after {
+  opacity: 1;
+}
+
+
+.patient-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  background: rgba(255,255,255,0.95); /* optional soft overlay */
+  padding: 8px;
+  border-radius: 8px;
+  z-index: 20; /* above everything */
+}
+
+.patient-card form input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+}
+
+.patient-card form input:focus {
+  border-color: #18b482;
+}
+
+.patient-card form button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background-color: #18b482;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.patient-card form button:hover {
+  background-color: #14a371;
+}
+
+
+
+/* Inline edit form inside card */
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.edit-form input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.edit-form input:focus {
+  border-color: #18b482;
+  outline: none;
+}
+
+.edit-form button {
+  padding: 10px;
+  border: none;
+  background: #18b482;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.edit-form button:hover {
+  background: #14a371;
+}
+
+
+
